@@ -1,5 +1,7 @@
 # floreselectronics.com
 
+> 🤖 **machine-written** · human edit pending
+
 website for **flores electronics** — pedals + instruments by hugo & daniel flores garcía.
 live at <https://floreselectronics.com> via GitHub Pages (branch `main`, root `/`).
 
