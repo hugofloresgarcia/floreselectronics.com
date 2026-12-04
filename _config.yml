@@ -32,6 +32,9 @@ defaults:
 # theme: riggraz/no-style-please # if you are using GitHub Pages, change it to remote_theme: riggraz/no-style-please
 # theme: no-style-please # if you are using GitHub Pages, change it to remote_theme: riggraz/no-style-please
 
+# debug-only background/font switcher (_includes/bg-switcher.html). keep false on the live site.
+fe_debug_switcher: false
+
 theme_config:
   appearance: "light" # can be "light", "dark" or "auto"
   back_home_text: "← flores electronics" # customize text for homepage link in post layout

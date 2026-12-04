@@ -1,0 +1,127 @@
+{%- comment -%}
+  DEBUG background colour + font switcher. off by default: set fe_debug_switcher: true in _config.yml to show it
+  (restart jekyll serve after changing _config.yml). the real site colours and fonts live in assets/css/main.scss.
+  swatches are the backgrounds tried in github.com/dafg05/flores-electronics-merch (README → "on different backgrounds").
+  url options: ?bg=2e1648 &tile=1 &font=headings|mono|logo
+{%- endcomment -%}
+<style>
+  html.fe-bg, html.fe-bg body { background: var(--fe-bg); }
+  /* dark backgrounds: light text, copper links; the paper cards keep dark text */
+  html.fe-dark body { color: #f5f2ea; }
+  html.fe-dark a { color: #ec9f8c; }
+  html.fe-dark .fe-pieces a { color: #000; }
+  html.fe-dark .fe-piece-year { color: #6b6455; }
+  /* light swatch while the OS is in dark mode: undo main.scss's dark-mode text colours */
+  html.fe-light body { color: #000; }
+  html.fe-light a { color: #0000ee; }
+  html.fe-light .fe-pieces a { color: #000; }
+  /* logo: the violet tile behind the flower mark is optional */
+  html.fe-tile .fe-logo-bg { fill: #2e1648; }
+
+  /* font: the logo's wordmark face (American Typewriter Light). Apple-only system font, so fall back to Courier */
+  html.fe-font-logo body { font-family: 'American Typewriter', 'Courier New', Courier, monospace; font-weight: 300; }
+  html.fe-font-logo body h1, html.fe-font-logo body h2, html.fe-font-logo body h3, html.fe-font-logo body b, html.fe-font-logo body strong { font-weight: 600; }
+  /* the site default (main.scss) is logo-font headings + monospace text; this option puts headings back in monospace */
+  html.fe-font-mono :is(h1, h2, h3, h4, h5, h6) { font-family: monospace; font-weight: bold; }
+
+  #fe-bgsw {
+    position: fixed; right: 12px; bottom: 12px; z-index: 10;
+    background: #fff; color: #000; border: 1px solid #000; box-shadow: 3px 3px 0 rgba(0,0,0,.3);
+    font: 12px/1.3 monospace; padding: 8px; max-width: 260px;
+  }
+  #fe-bgsw .row { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+  #fe-bgsw button.sw { width: 24px; height: 24px; border: 1px solid #888; padding: 0; cursor: pointer; }
+  #fe-bgsw button.sw[aria-pressed="true"] { outline: 2px solid #000; outline-offset: 1px; }
+  #fe-bgsw .head { display: flex; justify-content: space-between; gap: 8px; font-weight: bold; }
+  #fe-bgsw .head button { font: inherit; border: 1px solid #000; background: #eee; cursor: pointer; padding: 0 5px; }
+  #fe-bgsw.min .body { display: none; }
+  #fe-bgsw label { display: block; margin-top: 4px; }
+</style>
+<div id="fe-bgsw" aria-label="background colour switcher (temporary)">
+  <div class="head"><span>bg: <span class="name"></span></span><button type="button" class="tog">–</button></div>
+  <div class="body">
+    <div class="row sws"></div>
+    <code class="hex"></code>
+    <label><input type="color" class="custom"> custom</label>
+    <label><input type="checkbox" class="tile"> violet tile behind logo</label>
+    <div style="margin-top:6px">font:
+      <label style="display:block"><input type="radio" name="fe-font" value="headings"> logo font for headings, monospace text (site)</label>
+      <label style="display:block"><input type="radio" name="fe-font" value="mono"> monospace everywhere</label>
+      <label style="display:block"><input type="radio" name="fe-font" value="logo"> logo font everywhere</label>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var C = [
+    ['current cream', '#fcf9f0', 0],
+    ['deeper violet (logo bg)', '#2e1648', 1],
+    ['solder mask violet', '#3b1f5c', 1],
+    ['near-black', '#141019', 1],
+    ['warm charcoal', '#26222b', 1],
+    ['midnight navy', '#1a1f3a', 1],
+    ['forest', '#1f2e26', 1],
+    ['plum', '#4a2340', 1],
+    ['trace mauve (avoid)', '#9c4d8a', 1],
+    ['warm paper', '#f5f2ea', 0],
+    ['white', '#ffffff', 0],
+    ['kraft', '#d9c7a7', 0],
+    ['lavender mist', '#e8e1ef', 0],
+    ['palette-sheet grey (merch docs/logo-palettes.svg)', '#ecebe6', 0]
+  ];
+  var root = document.documentElement, box = document.getElementById('fe-bgsw');
+  var sws = box.querySelector('.sws'), nameEl = box.querySelector('.name'), hexEl = box.querySelector('.hex');
+  var custom = box.querySelector('.custom'), tile = box.querySelector('.tile');
+  function get(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
+  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function isDark(hex) {
+    var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+    return (0.299 * r + 0.587 * g + 0.114 * b) < 140;
+  }
+  function apply(hex) {
+    var hit = null;
+    for (var i = 0; i < C.length; i++) if (C[i][1] === hex) hit = C[i];
+    var dark = hit ? !!hit[2] : isDark(hex);
+    root.style.setProperty('--fe-bg', hex);
+    root.classList.add('fe-bg');
+    root.classList.toggle('fe-dark', dark);
+    root.classList.toggle('fe-light', !dark);
+    nameEl.textContent = hit ? hit[0] : 'custom';
+    hexEl.textContent = hex;
+    custom.value = hex;
+    var b = sws.children;
+    for (var j = 0; j < b.length; j++) b[j].setAttribute('aria-pressed', b[j].dataset.hex === hex ? 'true' : 'false');
+    set('fe-bg', hex);
+  }
+  C.forEach(function (c) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'sw'; b.title = c[0] + ' ' + c[1];
+    b.style.background = c[1]; b.dataset.hex = c[1];
+    b.addEventListener('click', function () { apply(c[1]); });
+    sws.appendChild(b);
+  });
+  custom.addEventListener('input', function () { apply(custom.value); });
+  tile.checked = get('fe-tile', '0') === '1';
+  root.classList.toggle('fe-tile', tile.checked);
+  tile.addEventListener('change', function () { root.classList.toggle('fe-tile', tile.checked); set('fe-tile', tile.checked ? '1' : '0'); });
+  box.querySelector('.tog').addEventListener('click', function () {
+    var m = box.classList.toggle('min'); this.textContent = m ? '+' : '–'; set('fe-bgsw-min', m ? '1' : '0');
+  });
+  if (get('fe-bgsw-min', '0') === '1') { box.classList.add('min'); box.querySelector('.tog').textContent = '+'; }
+  var fonts = box.querySelectorAll('input[name="fe-font"]');
+  function font(f) {
+    root.classList.toggle('fe-font-logo', f === 'logo');
+    root.classList.toggle('fe-font-mono', f === 'mono');
+    for (var k = 0; k < fonts.length; k++) fonts[k].checked = fonts[k].value === f;
+    set('fe-font', f);
+  }
+  for (var k = 0; k < fonts.length; k++) fonts[k].addEventListener('change', function () { font(this.value); });
+  var qf = /[?&]font=(headings|mono|logo)/.exec(location.search);
+  var sf = get('fe-font', 'headings'); if (sf !== 'mono' && sf !== 'logo') sf = 'headings';
+  font(qf ? qf[1] : sf);
+  // ?bg=2e1648 (and &tile=1, &font=headings/mono/logo) preselects a colour, e.g. to send someone a link
+  var q = /[?&]bg=#?([0-9a-fA-F]{6})/.exec(location.search), qt = /[?&]tile=([01])/.exec(location.search);
+  if (qt) { tile.checked = qt[1] === '1'; root.classList.toggle('fe-tile', tile.checked); set('fe-tile', qt[1]); }
+  apply(q ? '#' + q[1].toLowerCase() : get('fe-bg', '#e8e1ef'));
+})();
+</script>

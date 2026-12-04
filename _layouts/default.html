@@ -32,6 +32,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.js"></script>
 </head>
 <body a="{{ site.theme_config.appearance | default: "auto" }}">
+    {%- if site.fe_debug_switcher -%}{%- include bg-switcher.html -%}{%- endif -%}
     <main class="page-content" aria-label="Content">
       <div class="w">
         {{ content }}

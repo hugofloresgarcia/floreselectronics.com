@@ -3,6 +3,7 @@ layout: default
 ---
 <style>
   .fe-header { text-align: center; }
+  .fe-logo { display: block; width: 180px; max-width: 50vw; height: auto; margin: 0 auto 1rem; }
   .fe-header h1 { margin-bottom: 0.2rem; }
   .fe-tagline { margin-top: 0; }
   .lang-switch { text-align: center; font-size: 0.85em; margin-top: 0.4rem; }
@@ -72,6 +73,7 @@ layout: default
 </style>
 
 <header class="fe-header">
+  {% include fe-logo.svg %}
   <h1>{{ site.title }}</h1>
   <p class="fe-tagline" lang="en">{{ site.tagline_en }}</p>
   <p class="fe-tagline" lang="es">{{ site.tagline_es }}</p>
