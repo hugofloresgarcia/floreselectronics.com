@@ -42,8 +42,8 @@ layout: default
   .fe-pieces a:focus-visible { outline: 2px dashed black; outline-offset: 4px; }
   .fe-pieces li:target > a { background: #fff6b8; }
   @media (prefers-reduced-motion: reduce) { .fe-pieces a, .fe-pieces a:hover, .fe-pieces a:active { transition: none; transform: none; } }
-  /* three polaroids, loosely scattered. phones: a slightly overlapping stack that
-     zig-zags down the page. wider screens: a row, each print at its own tilt.
+  /* the polaroids, loosely scattered. phones: a slightly overlapping stack that
+     zig-zags down the page. wider screens: rows of four, each print at its own tilt.
      the pick-up is a fast 2-frame pop (steps) instead of an ease, early-2000s style. */
   .fe-photos { display: flex; flex-direction: column; margin: 2.5rem 0 3rem; padding: 0; }
   .fe-photos figure {
@@ -56,17 +56,22 @@ layout: default
     transform: rotate(var(--tilt)) translateY(var(--lift));
   }
   .fe-photos figure + figure { margin-top: -1.4rem; }
-  .fe-photos figure:nth-child(1) { align-self: flex-start; margin-left: 4%;  --tilt: -3deg; }
-  .fe-photos figure:nth-child(2) { align-self: flex-end;   margin-right: 4%; --tilt: 2.5deg; }
-  .fe-photos figure:nth-child(3) { align-self: flex-start; margin-left: 10%; --tilt: -1.5deg; }
+  .fe-photos figure:nth-child(odd)  { align-self: flex-start; margin-left: 4%; }
+  .fe-photos figure:nth-child(even) { align-self: flex-end;   margin-right: 4%; }
+  .fe-photos figure:nth-child(4n+1) { --tilt: -3deg; }
+  .fe-photos figure:nth-child(4n+2) { --tilt: 2.5deg; }
+  .fe-photos figure:nth-child(4n+3) { --tilt: -1.5deg; }
+  .fe-photos figure:nth-child(4n+4) { --tilt: 3deg; }
   .fe-photos img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; margin: 0; max-width: none; }
   @media (min-width: 720px) {
-    .fe-photos { flex-direction: row; justify-content: center; align-items: flex-start; gap: 0; padding: 1rem 0 2rem; }
-    .fe-photos figure { width: 31%; max-width: 250px; }
-    .fe-photos figure + figure { margin-top: 0; margin-left: -1.2rem; }
-    .fe-photos figure:nth-child(1) { align-self: auto; margin-left: 0;  --tilt: -4deg;   --lift: .6rem; }
-    .fe-photos figure:nth-child(2) { align-self: auto; margin-right: 0; --tilt: 2deg;    --lift: -.8rem; z-index: 1; }
-    .fe-photos figure:nth-child(3) { align-self: auto; margin-left: -1.2rem; --tilt: -1.5deg; --lift: .9rem; }
+    .fe-photos { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: flex-start; row-gap: 1.6rem; padding: 1rem 0 2rem; }
+    .fe-photos figure { width: 25%; max-width: 230px; }
+    .fe-photos figure + figure { margin-top: 0; }
+    .fe-photos figure:nth-child(n) { align-self: auto; margin: 0 -0.6rem; }
+    .fe-photos figure:nth-child(4n+1) { --tilt: -4deg;   --lift: .6rem; }
+    .fe-photos figure:nth-child(4n+2) { --tilt: 2deg;    --lift: -.8rem; z-index: 1; }
+    .fe-photos figure:nth-child(4n+3) { --tilt: -1.5deg; --lift: .9rem; }
+    .fe-photos figure:nth-child(4n+4) { --tilt: 3deg;    --lift: -.3rem; z-index: 1; }
   }
   /* pick-up (desktop only, no animation on phones): the print pops to the front and bigger in two quick
      frames, keeping its tilt. the transition lives on the pop state only, so letting go snaps straight back. */

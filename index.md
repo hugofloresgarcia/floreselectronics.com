@@ -28,7 +28,12 @@ hugo y daniel flores garcía crecieron en tegucigalpa, honduras. su práctica ab
 
 <div class="fe-photos">
   <figure><img src="/assets/img/fe/hugo-daniel-2.jpg" alt="hugo and daniel as kids, sitting side by side on a wooden chair" loading="lazy"></figure>
-  <figure><img src="/assets/img/fe/hugo-daniel-1.jpg" alt="hugo and daniel on a city street, one giving a thumbs up" loading="lazy"></figure>
+  <figure><img src="/assets/img/fe/kids-soccer.jpg" alt="hugo and daniel as kids, arm in arm" loading="lazy"></figure>
+  <figure><img src="/assets/img/fe/kids-city.jpg" alt="hugo and daniel as kids on a city street" loading="lazy"></figure>
+  <figure><img src="/assets/img/fe/penguins.jpg" alt="hugo and daniel behind the glass of a penguin exhibit" loading="lazy"></figure>
+  <figure><img src="/assets/img/fe/guitars.jpg" alt="hugo and daniel playing electric guitars together on a porch" loading="lazy"></figure>
+  <figure><img src="/assets/img/fe/park.jpg" alt="hugo and daniel sitting in the grass in a park" loading="lazy"></figure>
+  <figure><img src="/assets/img/fe/theme-park.jpg" alt="hugo and daniel in front of a big rock spire and a spaceship" loading="lazy"></figure>
 </div>
 
 <hr class="fe-rule">
