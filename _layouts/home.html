@@ -6,6 +6,9 @@ layout: default
   .fe-logo { display: block; width: 180px; max-width: 50vw; height: auto; margin: 0 auto 1rem; }
   .fe-header h1 { margin-bottom: 0.2rem; }
   .fe-tagline { margin-top: 0; }
+  /* plain solid rule between sections (overrides the theme's "/////" hr) */
+  .fe-rule { border: 0; border-top: 1px solid currentColor; margin: 3rem 0; }
+  .fe-rule:before, .fe-rule:after { content: none; }
   .lang-switch { text-align: center; font-size: 0.85em; margin-top: 0.4rem; }
   .lang-switch a[aria-current="true"] { font-weight: bold; text-decoration: none; }
   /* once JS picks a language, hide the other one (no JS → both languages show) */
