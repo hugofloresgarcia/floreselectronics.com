@@ -6,21 +6,16 @@
 .content, .container {
     background-color: transparent; /* ensures transparency, so body color is visible */
 }
-/* site colours: lavender mist in light mode, the logo's deeper violet (the card's solder mask) in dark mode.
-   picked with the debug switcher (_includes/bg-switcher.html, off by default; see fe_debug_switcher in _config.yml).
-   theme_config.appearance stays "light" so the theme's invert() dark mode never kicks in; dark mode is done here instead. */
-html, body {
-    background: #e8e1ef; /* lavender mist */
-}
+/* site colours: the logo's deeper violet (the card's solder mask) in both light and dark mode.
+   theme_config.appearance stays "light" so the theme's invert() dark mode never kicks in. */
+html, body { background: #2e1648; } /* deeper violet */
+body { color: #f5f2ea; }            /* warm white, the card's silkscreen */
+a { color: #ec9f8c; }               /* pink copper */
+table, th, td { border-color: currentColor; }
 .fe-logo-bg { fill: transparent; } /* flower mark without its violet backing square */
-@media (prefers-color-scheme: dark) {
-    html, body { background: #2e1648; } /* deeper violet */
-    body { color: #f5f2ea; }            /* warm white, the card's silkscreen */
-    a { color: #ec9f8c; }               /* pink copper */
-    table, th, td { border-color: currentColor; }
-    /* the paper cards (polaroids, pieces) stay light, so they keep dark text */
-    .fe-pieces a { color: #000; }
-}
+/* the paper cards (polaroids, pieces) stay light, so they keep dark text */
+.fe-pieces { color: #000; }
+.fe-pieces a { color: #000; }
 
 /* headings in the logo's wordmark face; body text stays monospace.
    American Typewriter ships with macOS/iOS only, so others get Courier. */
