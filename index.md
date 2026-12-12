@@ -40,6 +40,16 @@ hugo y daniel flores garcía crecieron en tegucigalpa, honduras. su práctica ab
 
 {% include pieces.html %}
 
+<figure class="fe-quote">
+  <blockquote cite="https://www.instagram.com/p/DOvLUglDkem/">
+    <p>“It is ambitious, and does musical things I've never heard a pedal do.”</p>
+  </blockquote>
+  <figcaption>
+    <span lang="en">dan vogel, <a href="https://www.instagram.com/p/DOvLUglDkem/">scaling pedals</a>, on <a href="/cenote">cenote</a> · <a href="/press">more press →</a></span>
+    <span lang="es">dan vogel, <a href="https://www.instagram.com/p/DOvLUglDkem/">scaling pedals</a>, sobre <a href="/cenote">cenote</a> · <a href="/press">más prensa →</a></span>
+  </figcaption>
+</figure>
+
 <hr class="fe-rule">
 
 <section lang="en" markdown="1">

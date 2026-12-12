@@ -79,6 +79,17 @@ layout: default
     .fe-photos figure:hover { z-index: 3; transform: rotate(var(--tilt)) translateY(var(--lift)) scale(1.1); transition: transform .1s steps(2, end); }
   }
   @media (prefers-reduced-motion: reduce) { .fe-photos figure, .fe-photos figure:hover { transition: none; } }
+  /* press quote: one pull quote on the same paper as the catalog cards, tilted a touch like the polaroids */
+  .fe-quote {
+    margin: 3rem auto 0; max-width: 34rem; padding: 1.2rem 1.4rem 1rem;
+    background: #fffdf8; border: 1px solid #d9d3c0; color: #3d382e;
+    box-shadow: 4px 4px 0 rgba(0,0,0,.22); transform: rotate(-1deg);
+  }
+  .fe-quote blockquote { margin: 0; padding: 0; border: 0; }
+  .fe-quote blockquote p { margin: 0; font-size: 1.25em; line-height: 1.4; }
+  .fe-quote figcaption { margin-top: .8rem; font-size: .9em; color: #6b6455; }
+  .fe-quote a { color: inherit; }
+  @media (prefers-reduced-motion: reduce) { .fe-quote { transform: none; } }
 </style>
 
 <header class="fe-header">
