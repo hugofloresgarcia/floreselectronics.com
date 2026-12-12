@@ -12,6 +12,7 @@ html, body { background: #2e1648; } /* deeper violet */
 body { color: #f5f2ea; }            /* warm white, the card's silkscreen */
 a { color: #ec9f8c; }               /* pink copper */
 table, th, td { border-color: currentColor; }
+blockquote { border-color: currentColor; } /* the theme's black quote box vanishes on the violet */
 .fe-logo-bg { fill: transparent; } /* flower mark without its violet backing square */
 /* the paper cards (polaroids, pieces) stay light, so they keep dark text */
 .fe-pieces { color: #000; }
