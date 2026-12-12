@@ -9,7 +9,7 @@ september 18, 2025 · dan vogel, [scaling pedals](https://www.instagram.com/p/DO
 
 ![the cenote pedal, silver with hand-drawn labels, six colored knobs and four toggle switches](/assets/img/fe/display/cenote.jpg)
 
-dan carried the first five [cenotes](/cenote) (#001 to #005) at his pedal oasis at the 2025 seattle tacoma guitar show.
+dan carried the first five [cenotes](/cenote) (#001 to #005) at the scaling pedals pedal oasis, at the 2025 seattle tacoma guitar show.
 
 > "It is ambitious, and does musical things I've never heard a pedal do."
 
