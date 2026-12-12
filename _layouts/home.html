@@ -79,6 +79,24 @@ layout: default
     .fe-photos figure:hover { z-index: 3; transform: rotate(var(--tilt)) translateY(var(--lift)) scale(1.1); transition: transform .1s steps(2, end); }
   }
   @media (prefers-reduced-motion: reduce) { .fe-photos figure, .fe-photos figure:hover { transition: none; } }
+  /* the polaroids as one messy pile (the script below adds .is-stack; with no JS they stay scattered).
+     swipe or drag the top print away, tap it, or use the arrows, and it goes to the bottom of the pile. */
+  .fe-photos.is-stack {
+    position: relative; display: block; margin: 2.5rem auto 1rem; padding: 0;
+    height: calc(min(300px, 72vw) + 70px); touch-action: pan-y; outline: none;
+  }
+  .fe-photos.is-stack figure {
+    position: absolute; top: 24px; left: 50%; width: min(300px, 72vw); max-width: none; margin: 0;
+    cursor: grab; user-select: none; -webkit-user-select: none;
+  }
+  .fe-photos.is-stack figure.is-held { cursor: grabbing; }
+  .fe-photos.is-stack img { pointer-events: none; }
+  .fe-photos.is-stack:focus-visible { outline: 2px dashed currentColor; outline-offset: 6px; }
+  .fe-stack-nav { display: flex; justify-content: center; align-items: center; gap: 1.2rem; margin: 0 0 2.5rem; font-size: .9em; }
+  .fe-stack-nav button {
+    font: inherit; color: inherit; background: none; border: 1px solid currentColor; border-radius: 0;
+    min-width: 44px; min-height: 44px; cursor: pointer;
+  }
   /* press quote: one pull quote on the same paper as the catalog cards, tilted a touch like the polaroids */
   .fe-quote {
     margin: 3rem auto 0; max-width: 34rem; padding: 1.2rem 1.4rem 1rem;
@@ -104,6 +122,93 @@ layout: default
 
 {{ content }}
 
+<script>
+/* polaroid pile: see .is-stack in the styles above */
+(function () {
+  var box = document.querySelector('.fe-photos');
+  if (!box) return;
+  var cards = Array.prototype.slice.call(box.querySelectorAll('figure'));
+  if (cards.length < 2) return;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var tilts = [-6, 4, -2, 7, -4, 3, -8];
+  var nudgeX = [-14, 12, -4, 18, -10, 6, -18];
+  var nudgeY = [6, -8, 10, -4, 2, -10, 8];
+  var order = cards.slice();
+  box.classList.add('is-stack');
+  box.setAttribute('tabindex', '0');
+  box.setAttribute('aria-roledescription', 'photo pile');
+  cards.forEach(function (c) { var im = c.querySelector('img'); if (im) im.setAttribute('draggable', 'false'); });
+
+  var nav = document.createElement('div');
+  nav.className = 'fe-stack-nav';
+  nav.innerHTML = '<button type="button" aria-label="previous photo">←</button><span aria-live="polite"></span><button type="button" aria-label="next photo">→</button>';
+  box.parentNode.insertBefore(nav, box.nextSibling);
+  var count = nav.querySelector('span');
+  var btns = nav.querySelectorAll('button');
+
+  function base(c) {
+    var i = cards.indexOf(c) % tilts.length;
+    return 'translate(calc(-50% + ' + nudgeX[i] + 'px), ' + nudgeY[i] + 'px) rotate(' + tilts[i] + 'deg)';
+  }
+  function place() {
+    order.forEach(function (c, pos) {
+      c.style.transition = still ? 'none' : 'transform .2s ease-out';
+      c.style.zIndex = String(order.length - pos);
+      c.style.transform = base(c);
+      c.setAttribute('aria-hidden', pos === 0 ? 'false' : 'true');
+    });
+    count.textContent = (cards.indexOf(order[0]) + 1) + ' / ' + cards.length;
+  }
+  var busy = false;
+  function next(dir) {
+    if (busy) return;
+    var top = order[0];
+    if (still) { order.push(order.shift()); place(); return; }
+    busy = true;
+    top.style.transition = 'transform .22s ease-in';
+    top.style.transform = base(top) + ' translateX(' + (dir * 120) + '%) rotate(' + (dir * 18) + 'deg)';
+    setTimeout(function () { order.push(order.shift()); place(); busy = false; }, 230);
+  }
+  function prev() {
+    if (busy) return;
+    order.unshift(order.pop());
+    place();
+  }
+  btns[0].addEventListener('click', prev);
+  btns[1].addEventListener('click', function () { next(-1); });
+  box.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); next(-1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+  });
+
+  var held = null, x0 = 0, y0 = 0, dx = 0, dy = 0;
+  box.addEventListener('pointerdown', function (e) {
+    var c = e.target.closest && e.target.closest('figure');
+    if (busy || c !== order[0]) return;
+    held = c; x0 = e.clientX; y0 = e.clientY; dx = 0; dy = 0;
+    c.classList.add('is-held');
+    c.style.transition = 'none';
+    try { box.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  box.addEventListener('pointermove', function (e) {
+    if (!held) return;
+    dx = e.clientX - x0; dy = e.clientY - y0;
+    held.style.transform = base(held) + ' translate(' + dx + 'px, ' + (dy / 4) + 'px) rotate(' + (dx / 18) + 'deg)';
+  });
+  function drop() {
+    if (!held) return;
+    var c = held; held = null;
+    c.classList.remove('is-held');
+    if (Math.abs(dx) > 70) next(dx > 0 ? 1 : -1);
+    else if (Math.abs(dx) < 6 && Math.abs(dy) < 6) next(-1);
+    else place();
+  }
+  box.addEventListener('pointerup', drop);
+  box.addEventListener('pointercancel', function () { if (held) { held.classList.remove('is-held'); held = null; place(); } });
+
+  place();
+})();
+</script>
 <script>
 (function () {
   var root = document.documentElement;
