@@ -4,7 +4,7 @@ title: flores electronics # name of the site
 url: https://floreselectronics.com # root address of the site
 baseurl: "" # subpath of the site, e.g. "/blog" (leave it blank "" if you're site shouldn't use a subpath)
 description: > # description of the site (multiple lines allowed)
-  instruments, pedals and synth design by hugo and daniel flores garcía
+  pedals, synths, and instruments built by hugo and daniel flores garcía
 
 # landing-page taglines (the page shows one language at a time, see _layouts/home.html)
 tagline_en: "pedals · synths"
