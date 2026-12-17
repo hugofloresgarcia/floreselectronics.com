@@ -1,7 +1,7 @@
 title: flores electronics # name of the site
 # author: Riccardo Graziosi # name of site's author
 # email: riccardo.graziosi97@gmail.com # email of site's author
-url: https://floreselectronics.com # root address of the site
+url: https://floreselectronics.net # root address of the site
 baseurl: "" # subpath of the site, e.g. "/blog" (leave it blank "" if you're site shouldn't use a subpath)
 description: > # description of the site (multiple lines allowed)
   pedals, synths, and instruments built by hugo and daniel flores garcía
@@ -10,7 +10,6 @@ description: > # description of the site (multiple lines allowed)
 tagline_en: "pedals · synths"
 tagline_es: "pedales · sintes"
 
-# TODO: swap for the flores electronics address once it exists (gmail or hola@floreselectronics.com via porkbun forwarding)
 contact_email: mail@hugofloresgarcia.art
 
 

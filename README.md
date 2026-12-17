@@ -1,7 +1,7 @@
 # floreselectronics.com
 
 website for **flores electronics** — pedals + instruments by hugo & daniel flores garcía.
-live at <https://floreselectronics.com> via GitHub Pages (branch `main`, root `/`).
+live at <https://floreselectronics.net> via GitHub Pages (branch `main`, root `/`).
 
 this repo started 2026-11-10 as a straight clone of [hugofloresgarcia.art](https://github.com/hugofloresgarcia/hugofloresgarcia.github.io)
 (full git history included), so everything here is hugo's personal site until we reshape it.
