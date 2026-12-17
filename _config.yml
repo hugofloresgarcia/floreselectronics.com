@@ -16,7 +16,7 @@ contact_email: mail@hugofloresgarcia.art
 
 permalink: /:slug.html
 
-favicon: "/assets/img/favicon.ico" # name+extension of favicon (which must be put on the root folder)
+favicon: "/assets/img/fe/favicon.ico" # name+extension of favicon (which must be put on the root folder)
 # goat_counter: "hugofloresgarcia" # analytics code belongs to hugofloresgarcia.art — set up a separate GoatCounter site for this domain if wanted
 
 # link-preview (Open Graph / Twitter) image used by jekyll-seo-tag.
