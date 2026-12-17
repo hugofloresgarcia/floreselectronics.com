@@ -27,7 +27,7 @@ defaults:
   - scope:
       path: ""
     values:
-      image: /assets/img/preview.png
+      image: /assets/img/fe/preview-logo.png
 
 # theme: riggraz/no-style-please # if you are using GitHub Pages, change it to remote_theme: riggraz/no-style-please
 # theme: no-style-please # if you are using GitHub Pages, change it to remote_theme: riggraz/no-style-please
