@@ -10,7 +10,11 @@ description: > # description of the site (multiple lines allowed)
 tagline_en: "pedals · synths"
 tagline_es: "pedales · sintes"
 
-contact_email: mail@hugofloresgarcia.art
+contact_email: hola@floreselectronics.net
+
+# mailing list signup forms on kit.com, one per language (see _includes/mailing-list.html)
+kit_form_en: 10348534
+kit_form_es: 10348545
 
 
 permalink: /:slug.html

@@ -52,6 +52,10 @@ hugo y daniel flores garcía crecieron en tegucigalpa, honduras. su práctica ab
 
 <hr class="fe-rule">
 
+{% include mailing-list.html %}
+
+<hr class="fe-rule">
+
 <section lang="en" markdown="1">
 ## the family
 
