@@ -97,13 +97,16 @@ layout: default
     font: inherit; color: inherit; background: none; border: 1px solid currentColor; border-radius: 0;
     min-width: 44px; min-height: 44px; cursor: pointer;
   }
-  /* mailing list: the link under the header and the signup card, both on the catalog's paper */
+  /* mailing list: the link under the header (pcb green, silkscreen-white text, the flower mark as its emoji)
+     and the signup card on the catalog's paper */
   .fe-join { margin: 1.6rem 0 0; }
   .fe-join a {
-    display: inline-block; padding: .6rem 1rem; color: #000; text-decoration: none;
-    background: #fffdf8; border: 1px solid #d9d3c0; box-shadow: 4px 4px 0 rgba(0,0,0,.22);
+    display: inline-flex; align-items: center; gap: .6rem; padding: .5rem 1.1rem .5rem .8rem;
+    color: #f5f2ea; text-decoration: none;
+    background: #0b6b3a; border: 1px solid #3f9d68; box-shadow: 4px 4px 0 rgba(0,0,0,.3);
   }
-  .fe-join a + a { margin-top: .6rem; }
+  .fe-join img { width: 30px; height: 30px; margin: 0; flex: none; }
+  html:not([class*="lang-"]) .fe-join a + a { margin-top: .6rem; } /* no JS: both languages show */
   .fe-mail:target { background: none; }
   .fe-mail form {
     max-width: 34rem; margin: 0 auto; padding: 1.4rem; box-sizing: border-box;
@@ -152,8 +155,8 @@ layout: default
     <a href="#" data-lang="en" hreflang="en">english</a> · <a href="#" data-lang="es" hreflang="es">español</a>
   </p>
   <p class="fe-join">
-    <a href="#mailing-list" lang="en">join the mailing list ↓</a>
-    <a href="#mailing-list" lang="es">unite a la lista de correo ↓</a>
+    <a href="#mailing-list" lang="en"><img src="{{ '/assets/img/fe/mark-transparent.svg' | relative_url }}" alt="" width="30" height="30">join the mailing list ↓</a>
+    <a href="#mailing-list" lang="es"><img src="{{ '/assets/img/fe/mark-transparent.svg' | relative_url }}" alt="" width="30" height="30">unite a la lista de correo ↓</a>
   </p>
 </header>
 
